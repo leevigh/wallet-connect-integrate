@@ -44,4 +44,14 @@ contract MiniArtWork {
 
         emit NewArtistRegistered(_artist, _artistId);
     }
+
+    function getArtistById(
+        uint256 _artistId
+    ) external view artistExists(_artistId) returns (address artist) {
+        artist = artists[_artistId];
+    }
+
+    function getAllArtists() external view returns (address[] memory) {
+        return artists;
+    }
 }
